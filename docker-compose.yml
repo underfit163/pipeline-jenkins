@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  jenkins:
+    image: jenkins/jenkins:lts
+    user: root  # Критично для Windows
+    ports:
+      - "8083:8080"
+      - "50000:50000"  # для подключения агентов
+    volumes:
+      - ./jenkins-data:/var/jenkins_home
+      - ./init.groovy.d:/usr/share/jenkins/ref/init.groovy.d
+    environment:
+      - JENKINS_OPTS=--prefix=/jenkins  # добавляет префикс к URL
+    restart: unless-stopped
